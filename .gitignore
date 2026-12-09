@@ -1,0 +1,14 @@
+# Project reference documents
+*.pdf
+*.doc
+*.docx
+
+# Executable files
+*.out
+*.exe
+
+# Object files
+*.o
+
+# Backup files
+*.bak
