@@ -9,9 +9,12 @@
 #define FAILURE 11
 #define NOT_FOUND 12
 #define EMPTY 13
+#define INVALID 14
+#define DUPLICATE 15
 
 #define WORD_SIZE 20
 #define FNAME_SIZE 50
+#define HASH_SIZE 97
 
 typedef struct file
 {
@@ -35,4 +38,6 @@ typedef struct mainnode
 } mainnode_t;
 
 int validate(*filename);
+int insert_at_last(filenames_t **head, char *filename);
+
 #endif

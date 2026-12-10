@@ -9,12 +9,25 @@ int main(int argc, char *argv[])
         return FAILURE;
     }
 
+    filenames_t *head = NULL;
+
+    // Initialize all hash table entries to NULL using {}
+    mainnode_t *hash_table[HASH_SIZE] = {NULL};
+
     for(int i = 1; i < argc; i++)
     {
         int res = validate(argv[i]);
-        if( res == SUCCESS)
+        if(res == SUCCESS)
         {
-            //save the name
+            if(insert_at_last(&head, argv[i]) == SUCCESS)
+            {
+                printf("%s added successfully\n", argv[i]);
+            }
+            else
+            {
+                printf("Insertion failed\n");
+            }
+            
         }
         else if(res == NOT_FOUND)
         {
@@ -27,7 +40,6 @@ int main(int argc, char *argv[])
         else
         {
             printf("%s file is invalid\n", argv[i]);
-           
-        }
+        } 
     }
 }
