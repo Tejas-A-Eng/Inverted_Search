@@ -14,7 +14,7 @@
 
 #define WORD_SIZE 20
 #define FNAME_SIZE 50
-#define HASH_SIZE 97
+#define HASH_SIZE 27
 
 typedef struct file
 {
@@ -39,5 +39,8 @@ typedef struct mainnode
 
 int validate(*filename);
 int insert_at_last(filenames_t **head, char *filename);
+int create_db(filenames_t *head, mainnode_t *hash_table[]);
+int insert_word(char *word, char *filename, mainnode_t *hash_table[]);
+
 
 #endif

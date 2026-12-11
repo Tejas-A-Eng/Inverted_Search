@@ -11,8 +11,6 @@ int main(int argc, char *argv[])
 
     filenames_t *head = NULL;
 
-    // Initialize all hash table entries to NULL using {}
-    mainnode_t *hash_table[HASH_SIZE] = {NULL};
 
     for(int i = 1; i < argc; i++)
     {
@@ -41,5 +39,25 @@ int main(int argc, char *argv[])
         {
             printf("%s file is invalid\n", argv[i]);
         } 
+    }
+    if(head == NULL)
+    {
+        printf("No valid files found\nExit...\n");
+        return FAILURE;
+    }
+
+
+    // Initialize all hash table entries to NULL using {}
+    mainnode_t *hash_table[HASH_SIZE] = {NULL};
+
+    //Create the database
+    if(create_db(head, hash_table)== SUCCESS)
+    {
+
+    }
+    else
+    {
+        printf("Data base creation failure \n");
+        return FAILURE;
     }
 }
