@@ -1,56 +1,89 @@
+
 #include "main.h"
+#include <ctype.h>
 
-
-
+// Read the words from the file
 static int read_datafile(FILE *fptr, char *filename,
                          mainnode_t *hash_table[])
 {
-    char *end = fptr;
-    char *start = fptr
-    // read the words
-    while(start)
+    char word[WORD_SIZE];
+    int i = 0;
+    int ch;
+
+    // Read the file character by character
+    while((ch = fgetc(fptr)) != EOF)
     {
-        while (end != ' ' || end != NULL)
+        if(isalpha((unsigned char)ch))
         {
-            end++;
+            // Store the character in the word
+            if(i < WORD_SIZE - 1)
+            {
+                word[i] = tolower((unsigned char)ch);
+                i++;
+            }
         }
-        char word[end - start];
-        int i = 0;
-        while(fptr <= end)
+        else
         {
-            word[i] = start;
-            fptr++ ; 
-            i++
+            // Check whether a word is collected
+            if(i > 0)
+            {
+                word[i] = '\0';
+
+                // Insert the word into the hash table
+                if(insert_word(word, filename, hash_table) != SUCCESS)
+                {
+                    return FAILURE;
+                }
+
+                i = 0;
+            }
         }
-            
-        // insert the words
-        int insert_word( word, filename. hashtable[]);
-        if(end != NULL)
+    }
+
+    // Insert the last word if the file ends without a delimiter
+    if(i > 0)
+    {
+        word[i] = '\0';
+
+        if(insert_word(word, filename, hash_table) != SUCCESS)
         {
-            end++;
-            start++;
+            return FAILURE;
         }
-        
-    }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         word, filename, hash_table[])
+    }
 
     return SUCCESS;
 }
 
+// Create the database
 int create_db(filenames_t *head, mainnode_t *hash_table[])
 {
-    //file name head is null or not required as it is validate in the main funtion only
+    // Traverse the filename linked list
     filenames_t *file_name = head;
 
-    while (file_name)
+    while(file_name)
     {
-        FILE *fptr = fopen(filename, "r");
-        
-        read_datafile(fptr, file_name, hash_table);
+        // Open the file in read mode
+        FILE *fptr = fopen(file_name->filename, "r");
 
+        if(fptr == NULL)
+        {
+            printf("Unable to open %s\n", file_name->filename);
+            return FAILURE;
+        }
+
+        // Read the words from the file
+        if(read_datafile(fptr, file_name->filename, hash_table) != SUCCESS)
+        {
+            fclose(fptr);
+            return FAILURE;
+        }
+
+        // Close the file
         fclose(fptr);
 
+        // Move to the next filename
         file_name = file_name->link;
     }
-    
+
     return SUCCESS;
 }

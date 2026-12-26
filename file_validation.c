@@ -37,7 +37,7 @@ int validate(char *filename)
 
     if (size == -1L) {
         perror("Error determining file size");
-        fclose(fptr)
+        fclose(fptr);
         return INVALID ;
     }
     fclose(fptr);

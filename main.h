@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 #define SUCCESS 10
 #define FAILURE 11
@@ -37,10 +38,10 @@ typedef struct mainnode
     subnode_t *link;
 } mainnode_t;
 
-int validate(*filename);
+int validate(char *filename);
 int insert_at_last(filenames_t **head, char *filename);
 int create_db(filenames_t *head, mainnode_t *hash_table[]);
 int insert_word(char *word, char *filename, mainnode_t *hash_table[]);
-
+void display_db(mainnode_t *hash_table[]);
 
 #endif
