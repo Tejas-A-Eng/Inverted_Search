@@ -115,6 +115,7 @@ int main(int argc, char *argv[])
                 if(db_created == 1)
                 {
                     // Call search function
+                    search_db(hash_table);
                 }
                 else
                 {
@@ -127,6 +128,7 @@ int main(int argc, char *argv[])
                 if(db_created == 1)
                 {
                     // Call update function
+                    update_db(&head, hash_table);
                 }
                 else
                 {
@@ -139,6 +141,7 @@ int main(int argc, char *argv[])
                 if(db_created == 1)
                 {
                     // Call save function
+                    save_db(hash_table);
                 }
                 else
                 {
